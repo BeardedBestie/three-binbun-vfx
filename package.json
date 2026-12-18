@@ -6,7 +6,7 @@
   "main": "./src/index.js",
   "module": "./src/index.js",
   "exports": { ".": "./src/index.js" },
-  "files": ["src", "demo", "README.md", "CREDITS.md", "LICENSE"],
+  "files": ["src", "demo", "docs", "README.md", "CREDITS.md", "LICENSE"],
   "sideEffects": false,
   "license": "CC0-1.0",
   "keywords": ["three", "threejs", "vfx", "particles", "shader", "game", "rpg", "godot"],

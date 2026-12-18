@@ -4,7 +4,14 @@ Stylized hit, flame, beam and elemental magic effects for three.js, ported
 from the free Godot 4 VFX packs by **[Binbun3D](https://bun3d.com)**
 ([itch.io](https://binbun3d.itch.io)).
 
-- Plain ES modules, no build step, no binary assets. Noise textures are
+| | |
+| --- | --- |
+| ![Flame FX tab: campfires, fire overlay on a mesh, palette variants](docs/flame.jpg) | ![Beam VFX tab: sustained, tracking and recoloured beams](docs/beam.jpg) |
+| ![Elemental Magic tab: projectiles, burning ground rings, aimed volley](docs/elemental.jpg) | ![Hit FX tab: hit and impact one-shots mid-animation](docs/hit.jpg) |
+
+*The demo browser: Flame FX, Beam VFX, Elemental Magic and Hit FX tabs. Every cell is a live, looping three.js scene.*
+
+- Plain ES modules, no build step, no texture or mesh files. Noise textures are
   generated at run time.
 - One dependency: `three` (peer, r160 or newer; developed against r170).
 - Every effect is a `THREE.Group` you position, rotate, scale and parent.
