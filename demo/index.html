@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>three-binbun-vfx · effect browser</title>
+<link rel="stylesheet" href="demo.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "three-binbun-vfx": "../src/index.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="brand">
+    <h1>three-binbun-vfx</h1>
+    <p>three.js ports of <a href="https://bun3d.com" target="_blank" rel="noopener">Binbun3D</a>'s free Godot VFX packs</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Effect packs" id="tabs"></nav>
+  <div class="tools">
+    <label class="check"><input type="checkbox" id="bloom" checked> Bloom</label>
+    <label>Tone map
+      <select id="tonemap">
+        <option value="aces" selected>ACES</option>
+        <option value="agx">AgX</option>
+        <option value="none">None (LDR)</option>
+      </select>
+    </label>
+    <label>Intensity <input type="range" id="intensity" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityOut">1.00</output></label>
+    <label>Speed <input type="range" id="speed" min="0.1" max="2" step="0.1" value="1"><output id="speedOut">1.0×</output></label>
+    <button id="pause" type="button" aria-pressed="false">Pause</button>
+  </div>
+</header>
+
+<main id="main">
+  <p class="lede" id="lede"></p>
+  <section class="grid" id="grid" aria-live="off"></section>
+
+  <section class="guide" id="guide" hidden>
+    <div class="col">
+      <h2>Quick start</h2>
+      <pre><code>import * as THREE from 'three';
+import { FXSystem, HitEffect, Flame, Beam, Projectile } from 'three-binbun-vfx';
+
+const fx = new FXSystem(scene);
+
+// sustained effects
+fx.add(new Flame({ light: true }), new THREE.Vector3(0, 0.45, 0));
+
+// fire-and-forget one-shots
+function onHit(point) {
+  fx.spawn(new HitEffect({ variant: 'impact1', palette: 'ice' }), point);
+}
+
+renderer.setAnimationLoop(() => {
+  fx.update(clock.getDelta(), camera);   // camera is needed for billboards
+  renderer.render(scene, camera);
+});</code></pre>
+
+      <h2>Two kinds of effect</h2>
+      <table>
+        <thead><tr><th>Kind</th><th>Classes</th><th>Activation</th></tr></thead>
+        <tbody>
+          <tr><td>One-shot</td><td><code>HitEffect</code>, <code>Cast</code>, <code>SpiralDust</code></td><td><code>play()</code>, <code>stop()</code>, <code>loop</code>, <code>autoplay</code>, <code>autoRemove</code>, <code>finished</code> event</td></tr>
+          <tr><td>Emitter</td><td><code>Flame</code>, <code>Projectile</code>, <code>Area</code></td><td><code>open()</code>, <code>close()</code>, <code>emitting</code>, <code>opened</code> / <code>closed</code> events</td></tr>
+          <tr><td>Beam</td><td><code>Beam</code></td><td><code>openAmount</code> 0-1, <code>open()</code>, <code>close()</code>, <code>fire(hold)</code>, <code>setTarget()</code></td></tr>
+          <tr><td>Material</td><td><code>addFireOverlay</code>, <code>createSpiralDustMaterial</code></td><td>apply to your own mesh</td></tr>
+        </tbody>
+      </table>
+      <p>Every effect is a <code>THREE.Group</code>: position, rotate, scale and parent it like any object. All of them take <code>palette</code> or explicit <code>primaryColor</code> / <code>secondaryColor</code> / <code>tertiaryColor</code>, plus <code>speedScale</code>, <code>intensity</code> and an opt-in <code>light</code>.</p>
+    </div>
+    <div class="col">
+      <h2>Brightness and rendering</h2>
+      <p>The original shaders output HDR colour (emission ×2 to ×6) and rely on Godot's glow. The ports keep those values, so they look best with tone mapping and bloom, which is what this page uses. Try the <em>Tone map</em>, <em>Bloom</em> and <em>Intensity</em> controls above to see how they hold up in a plain pipeline.</p>
+      <pre><code>import { FXDefaults } from 'three-binbun-vfx';
+
+// no tone mapping / no bloom? tame the emission once, globally
+FXDefaults.intensity = 0.4;
+
+// or per effect
+new Flame({ intensity: 0.5 });</code></pre>
+      <p>Materials include three's tone-mapping and colour-space chunks, so they respect <code>renderer.toneMapping</code> and work inside an <code>EffectComposer</code>.</p>
+
+      <h2>Palettes</h2>
+      <div class="swatches" id="swatches"></div>
+
+      <h2>Credits and licence</h2>
+      <p>Original effects, shaders and scenes by <strong>Binbun3D</strong> (<a href="https://bun3d.com" target="_blank" rel="noopener">bun3d.com</a>, <a href="https://binbun3d.itch.io" target="_blank" rel="noopener">binbun3d.itch.io</a>): Stylized Hit FX, Stylized Flame FX, Elemental Magic FX and Godot Beam VFX, free editions.</p>
+      <p>This three.js port is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. Attribution is not required, but a mention of Binbun3D is appreciated by the original author. See <code>README.md</code> and <code>CREDITS.md</code> for the licence status of each source pack.</p>
+    </div>
+  </section>
+</main>
+
+<aside class="detail" id="detail" hidden aria-modal="true" role="dialog" aria-labelledby="dTitle">
+  <div class="stage" id="stage"><span class="hint">Drag to orbit · scroll to zoom</span></div>
+  <div class="panel">
+    <button class="close" id="dClose" type="button">Close</button>
+    <span class="tag" id="dTag"></span>
+    <h2 id="dTitle"></h2>
+    <p id="dDesc"></p>
+    <div class="actions" id="dActions"></div>
+    <h3>Usage</h3>
+    <pre><code id="dCode"></code></pre>
+    <button class="copy" id="dCopy" type="button">Copy code</button>
+  </div>
+</aside>
+
+<p class="fail" id="fail" hidden></p>
+<script type="module" src="main.js"></script>
+</body>
+</html>

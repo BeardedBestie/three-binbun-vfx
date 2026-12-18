@@ -1,0 +1,15 @@
+{
+  "name": "three-binbun-vfx",
+  "version": "0.1.0",
+  "description": "three.js ports of Binbun3D's free Godot VFX packs: hits, flames, beams and elemental magic for web games.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src", "demo", "README.md", "CREDITS.md", "LICENSE"],
+  "sideEffects": false,
+  "license": "CC0-1.0",
+  "keywords": ["three", "threejs", "vfx", "particles", "shader", "game", "rpg", "godot"],
+  "peerDependencies": { "three": ">=0.160.0" },
+  "scripts": { "demo": "python3 -m http.server 8765 --bind 127.0.0.1" }
+}

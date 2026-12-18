@@ -1,0 +1,23 @@
+CC0 1.0 Universal — Public Domain Dedication
+
+To the extent possible under law, the authors of this three.js port have
+waived all copyright and related or neighbouring rights to three-binbun-vfx
+(the contents of this folder: source, shaders, demo and documentation).
+
+You can copy, modify, distribute and use the work, even for commercial
+purposes, all without asking permission. No attribution is required.
+
+The work is provided "as is", without warranties of any kind.
+
+Full legal code:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+-------------------------------------------------------------------------------
+Scope and upstream
+
+This library is a derivative of Godot VFX packs by Binbun3D (https://bun3d.com).
+See CREDITS.md for each pack and its licence status. Note in particular that
+the "Godot Beam VFX" download did not include a licence file; read CREDITS.md
+before redistributing src/effects/beam.js.
+
+three.js itself is not included. It is a peer dependency under the MIT licence.
